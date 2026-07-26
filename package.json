@@ -2,8 +2,12 @@
   "name": "business-multiplayer-game",
   "version": "1.0.0",
   "description": "Business Monopoly-style Multiplayer Board Game",
+  "workspaces": [
+    "server",
+    "client"
+  ],
   "scripts": {
-    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "postinstall": "npm install --prefix client && npm install --prefix server",
     "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "build": "npm run build --prefix client && npm run build --prefix server",
     "start": "node server/dist/index.js"
